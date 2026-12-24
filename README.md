@@ -6,11 +6,13 @@ Built with Kotlin, Jetpack Compose, Material 3, Room, Coroutines, StateFlow, Nav
 
 ## Screenshots
 
-These captures show earlier UI iterations; labels and details may differ from the current build.
+| Home dashboard | Logbook | Voyage report |
+| --- | --- | --- |
+| <img src="screenshots/home-dashboard.jpg" alt="LogPose home dashboard" width="190"> | <img src="screenshots/logbook.jpg" alt="Transaction logbook" width="190"> | <img src="screenshots/voyage-report.jpg" alt="Voyage analytics report" width="190"> |
 
-| Treasure Limits | Recurring reminders |
-| --- | --- |
-| <img src="screenshots/treasure-limits-ui.jpg" alt="Treasure Limits screen" width="280"> | <img src="screenshots/recurring-reminder-ui.jpg" alt="Recurring reminders screen" width="280"> |
+| Treasure Limits | Recharge reminders | Captain's Cabin |
+| --- | --- | --- |
+| <img src="screenshots/treasure-limits.jpg" alt="Spending limits and category budgets" width="190"> | <img src="screenshots/recurring-recharges.jpg" alt="Recharge and renewal reminders" width="190"> | <img src="screenshots/captains-cabin.jpg" alt="Profile and notification settings" width="190"> |
 
 ## Features
 
