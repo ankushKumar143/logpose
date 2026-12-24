@@ -1,0 +1,418 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logbook — LogPose</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'milk-cream': '#F5F0DF',
+        'warm-ivory': '#FFF9ED',
+        'old-paper': '#E2D1A8',
+        'warm-brown': '#594A3A',
+        'warm-brown-muted': '#7A6A58',
+        'sage-green': '#A8BFA0',
+        'leaf-green': '#7FA383',
+        'forest-moss': '#6E9778',
+        'deep-woodland': '#455B49',
+        'sky-blue': '#B9DCE5',
+        'sunshine-yellow': '#F2CF78',
+        'soft-peach': '#DDA58D',
+        'terracotta': '#D77C66',
+        'terracotta-ink': '#8C3B2B',
+        'leaf-ink': '#375E3F',
+        'surface': '#F5F0DF',
+        'surface-container-low': '#EFE7D1',
+        'surface-container': '#FFF9ED',
+        'surface-container-high': '#E2D1A8',
+        'on-surface': '#594A3A',
+        'on-surface-variant': '#6F5F4E',
+        'primary': '#455B49',
+        'on-primary': '#FFF9ED',
+        'primary-container': '#DCE6D5',
+        'on-primary-container': '#2F4132',
+        'secondary': '#6E9778',
+        'on-secondary': '#282726',
+        'secondary-container': '#E3EDE0',
+        'on-secondary-container': '#375E3F',
+        'error': '#8C3B2B',
+        'on-error': '#FFF9ED',
+        'error-container': '#F7DFD8',
+        'on-error-container': '#6B291C',
+        'warning': '#8A6216',
+        'on-warning': '#FFF9ED',
+        'warning-container': '#FBF0CF',
+        'on-warning-container': '#594A3A',
+        'cat-food': '#DDA58D',
+        'cat-food-bg': '#F8EAE3',
+        'cat-shopping': '#E5A9B4',
+        'cat-shopping-bg': '#F9ECEF',
+        'cat-travel': '#B9DCE5',
+        'cat-travel-bg': '#E9F4F7',
+        'cat-bills': '#A8BFA0',
+        'cat-bills-bg': '#EAF1E7',
+        'cat-entertainment': '#C5B8DC',
+        'cat-entertainment-bg': '#F1EEF7',
+        'cat-others': '#F2CF78',
+        'cat-others-bg': '#FCF4DC',
+        'outline': '#CBB88D',
+        'outline-variant': '#E2D1A8',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Quicksand"', 'sans-serif'],
+        'headline': ['"Quicksand"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+        'mono': ['"DM Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '140ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Nunito:wght@400;500;600;700&amp;family=Quicksand:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col bg-surface relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="flex items-center justify-between px-page-margin pt-gutter-lg pb-gutter-md">
+      <div>
+        <h1 class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">Logbook</h1>
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Captain&#39;s transaction ledger</p>
+      </div>
+      <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-gutter-xs min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-surface-container text-on-surface border border-outline-variant font-body text-label-md shadow-sm">
+        <span class="material-symbols-outlined text-primary text-sm" aria-hidden="true">calendar_month</span>
+        <span data-design-text-token="label-md">Nov 2026</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pb-28 flex flex-col gap-gutter-lg">
+
+      <!-- Search Bar & Filters -->
+      <div class="flex flex-col gap-gutter-sm">
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+          <div class="relative flex items-center">
+            <span class="absolute left-gutter-md text-on-surface-variant pointer-events-none" aria-hidden="true">
+              <span class="material-symbols-outlined text-xl">search</span>
+            </span>
+            <input id="logbook-search" type="search" placeholder="Search merchants, crew, or bounties..." class="w-full min-h-[48px] pl-10 pr-gutter-lg py-gutter-md rounded-md bg-surface-container border border-outline-variant text-on-surface placeholder:text-on-surface-variant/60 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </div>
+        </label>
+
+        <!-- Primary Type Filter Chips -->
+        <div class="flex items-center gap-gutter-sm overflow-x-auto pb-1" role="group" aria-label="Filter by transaction type">
+          <button data-filter-type="all" data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="filter-type-btn inline-flex items-center justify-center min-h-[36px] px-gutter-lg py-gutter-xs rounded-full bg-primary text-on-primary font-body text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">All</span>
+          </button>
+          <button data-filter-type="income" data-component-id="chip-filter-income" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="filter-type-btn inline-flex items-center justify-center min-h-[36px] px-gutter-lg py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container border border-sage-green font-body text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Income</span>
+          </button>
+          <button data-filter-type="expense" data-component-id="chip-filter-expense" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="filter-type-btn inline-flex items-center justify-center min-h-[36px] px-gutter-lg py-gutter-xs rounded-full bg-error-container text-on-error-container border border-soft-peach font-body text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Expense</span>
+          </button>
+        </div>
+
+        <!-- Pastel Category Filter Chips -->
+        <div class="flex items-center gap-gutter-xs overflow-x-auto pb-1" role="group" aria-label="Filter by category">
+          <button data-filter-cat="all" type="button" class="filter-cat-btn shrink-0 px-gutter-md py-1.5 rounded-full bg-primary-container text-on-primary-container border border-sage-green font-body text-label-sm">
+            <span data-design-text-token="label-sm">All Entries</span>
+          </button>
+          <button data-filter-cat="food" type="button" class="filter-cat-btn shrink-0 px-gutter-md py-1.5 rounded-full bg-cat-food-bg text-on-surface border border-cat-food font-body text-label-sm">
+            <span data-design-text-token="label-sm">Food</span>
+          </button>
+          <button data-filter-cat="shopping" type="button" class="filter-cat-btn shrink-0 px-gutter-md py-1.5 rounded-full bg-cat-shopping-bg text-on-surface border border-cat-shopping font-body text-label-sm">
+            <span data-design-text-token="label-sm">Shopping</span>
+          </button>
+          <button data-filter-cat="travel" type="button" class="filter-cat-btn shrink-0 px-gutter-md py-1.5 rounded-full bg-cat-travel-bg text-on-surface border border-cat-travel font-body text-label-sm">
+            <span data-design-text-token="label-sm">Travel</span>
+          </button>
+          <button data-filter-cat="bills" type="button" class="filter-cat-btn shrink-0 px-gutter-md py-1.5 rounded-full bg-cat-bills-bg text-on-surface border border-cat-bills font-body text-label-sm">
+            <span data-design-text-token="label-sm">Bills</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Date Group: Today -->
+      <section class="flex flex-col gap-gutter-sm tx-group">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="font-body text-label-md text-primary uppercase tracking-wider" data-design-text-token="label-md">Today · 24 Nov</h2>
+          <span class="font-mono text-mono-sm text-error tabular-nums" data-design-text-token="mono-sm">-₹625</span>
+        </div>
+        <ul data-component-id="list-two-line-today" data-component-type="list" data-component-variant="two-line" class="divide-y divide-outline-variant rounded-xl bg-surface-container border border-outline-variant shadow-sm">
+          <li class="tx-row flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md min-h-[64px]" data-type="expense" data-cat="food" data-search="zomato food lunch">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-10 h-10 rounded-full bg-cat-food-bg text-on-surface border border-cat-food flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" aria-hidden="true">restaurant</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span class="font-body text-title-sm text-on-surface" data-design-text-token="title-sm">Zomato</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Food · UPI · 1:15 PM</span>
+              </div>
+            </div>
+            <span class="font-mono text-mono-md text-error tabular-nums shrink-0" data-design-text-token="mono-md">-₹480</span>
+          </li>
+
+          <li class="tx-row flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md min-h-[64px]" data-type="expense" data-cat="food" data-search="blue tokai coffee food">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-10 h-10 rounded-full bg-cat-food-bg text-on-surface border border-cat-food flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" aria-hidden="true">local_cafe</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span class="font-body text-title-sm text-on-surface" data-design-text-token="title-sm">Blue Tokai Coffee</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Food · Paytm · 9:40 AM</span>
+              </div>
+            </div>
+            <span class="font-mono text-mono-md text-error tabular-nums shrink-0" data-design-text-token="mono-md">-₹145</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Date Group: Yesterday -->
+      <section class="flex flex-col gap-gutter-sm tx-group">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="font-body text-label-md text-on-surface-variant uppercase tracking-wider" data-design-text-token="label-md">Yesterday · 23 Nov</h2>
+          <span class="font-mono text-mono-sm text-leaf-ink tabular-nums" data-design-text-token="mono-sm">+₹1,160</span>
+        </div>
+        <ul data-component-id="list-two-line-yesterday" data-component-type="list" data-component-variant="two-line" class="divide-y divide-outline-variant rounded-xl bg-surface-container border border-outline-variant shadow-sm">
+          <li class="tx-row flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md min-h-[64px]" data-type="income" data-cat="all" data-search="rahul sharma received money freelance">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-10 h-10 rounded-full bg-secondary-container text-leaf-ink border border-sage-green flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" aria-hidden="true">south_west</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span class="font-body text-title-sm text-on-surface" data-design-text-token="title-sm">Rahul Sharma</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Received · UPI · 6:30 PM</span>
+              </div>
+            </div>
+            <span class="font-mono text-mono-md text-leaf-ink tabular-nums shrink-0" data-design-text-token="mono-md">+₹3,500</span>
+          </li>
+
+          <li class="tx-row flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md min-h-[64px]" data-type="expense" data-cat="shopping" data-search="amazon shopping electronics">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-10 h-10 rounded-full bg-cat-shopping-bg text-on-surface border border-cat-shopping flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span class="font-body text-title-sm text-on-surface" data-design-text-token="title-sm">Amazon</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Shopping · HDFC Card · 2:10 PM</span>
+              </div>
+            </div>
+            <span class="font-mono text-mono-md text-error tabular-nums shrink-0" data-design-text-token="mono-md">-₹2,340</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Date Group: 21-22 Nov -->
+      <section class="flex flex-col gap-gutter-sm tx-group">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="font-body text-label-md text-on-surface-variant uppercase tracking-wider" data-design-text-token="label-md">21 – 22 Nov 2026</h2>
+          <span class="font-mono text-mono-sm text-error tabular-nums" data-design-text-token="mono-sm">-₹1,859</span>
+        </div>
+        <ul data-component-id="list-two-line-earlier" data-component-type="list" data-component-variant="two-line" class="divide-y divide-outline-variant rounded-xl bg-surface-container border border-outline-variant shadow-sm">
+          <li class="tx-row flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md min-h-[64px]" data-type="expense" data-cat="travel" data-search="uber travel cab">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-10 h-10 rounded-full bg-cat-travel-bg text-on-surface border border-cat-travel flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" aria-hidden="true">directions_car</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span class="font-body text-title-sm text-on-surface" data-design-text-token="title-sm">Uber</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Travel · Paytm UPI · 22 Nov</span>
+              </div>
+            </div>
+            <span class="font-mono text-mono-md text-error tabular-nums shrink-0" data-design-text-token="mono-md">-₹320</span>
+          </li>
+
+          <li class="tx-row flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md min-h-[64px]" data-type="expense" data-cat="bills" data-search="netflix subscription entertainment bills">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-10 h-10 rounded-full bg-cat-entertainment-bg text-on-surface border border-cat-entertainment flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" aria-hidden="true">subscriptions</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span class="font-body text-title-sm text-on-surface" data-design-text-token="title-sm">Netflix</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Entertainment · 21 Nov</span>
+              </div>
+            </div>
+            <span class="font-mono text-mono-md text-error tabular-nums shrink-0" data-design-text-token="mono-md">-₹649</span>
+          </li>
+
+          <li class="tx-row flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md min-h-[64px]" data-type="expense" data-cat="bills" data-search="jiofiber broadband bills">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-10 h-10 rounded-full bg-cat-bills-bg text-on-surface border border-cat-bills flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" aria-hidden="true">wifi</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span class="font-body text-title-sm text-on-surface" data-design-text-token="title-sm">JioFiber Broadband</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Bills · UPI · 21 Nov</span>
+              </div>
+            </div>
+            <span class="font-mono text-mono-md text-error tabular-nums shrink-0" data-design-text-token="mono-md">-₹890</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- Floating Add Transaction Button -->
+    <a href="../add-transaction/AddTransaction.html" aria-label="Add Transaction" class="fixed bottom-20 right-4 z-40 inline-flex items-center gap-gutter-sm min-h-[52px] px-gutter-lg rounded-full bg-primary text-on-primary shadow-md font-body text-label-lg transition-transform duration-state-change hover:scale-[1.02] active:scale-[0.98]">
+      <span class="material-symbols-outlined" aria-hidden="true">edit_note</span>
+      <span data-design-text-token="label-lg">Log Entry</span>
+    </a>
+
+    <!-- Shared 5-Item Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-surface-container border-t border-outline-variant px-gutter-sm py-gutter-sm z-30">
+      <ul class="grid grid-cols-5 items-center">
+        <li>
+          <a href="../home-dashboard/HomeDashboard.html" class="flex flex-col items-center justify-center gap-1 py-1 text-on-surface-variant hover:text-primary">
+            <span class="inline-flex items-center justify-center px-3 py-1 rounded-full">
+              <span class="material-symbols-outlined text-xl" aria-hidden="true">home</span>
+            </span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="../logbook-transactions/LogbookTransactions.html" aria-current="page" class="flex flex-col items-center justify-center gap-1 py-1 text-primary">
+            <span class="inline-flex items-center justify-center px-3 py-1 rounded-full bg-primary-container">
+              <span class="material-symbols-outlined text-xl" aria-hidden="true">menu_book</span>
+            </span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Logbook</span>
+          </a>
+        </li>
+        <li>
+          <a href="../voyage-report/VoyageReport.html" class="flex flex-col items-center justify-center gap-1 py-1 text-on-surface-variant hover:text-primary">
+            <span class="inline-flex items-center justify-center px-3 py-1 rounded-full">
+              <span class="material-symbols-outlined text-xl" aria-hidden="true">insights</span>
+            </span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Voyage</span>
+          </a>
+        </li>
+        <li>
+          <a href="../treasure-limits/TreasureLimits.html" class="flex flex-col items-center justify-center gap-1 py-1 text-on-surface-variant hover:text-primary">
+            <span class="inline-flex items-center justify-center px-3 py-1 rounded-full">
+              <span class="material-symbols-outlined text-xl" aria-hidden="true">psychiatry</span>
+            </span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Limits</span>
+          </a>
+        </li>
+        <li>
+          <a href="../captains-cabin/CaptainsCabin.html" class="flex flex-col items-center justify-center gap-1 py-1 text-on-surface-variant hover:text-primary">
+            <span class="inline-flex items-center justify-center px-3 py-1 rounded-full">
+              <span class="material-symbols-outlined text-xl" aria-hidden="true">person</span>
+            </span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Cabin</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      var activeType = 'all';
+      var activeCat = 'all';
+      var searchInput = document.getElementById('logbook-search');
+      var typeBtns = document.querySelectorAll('.filter-type-btn');
+      var catBtns = document.querySelectorAll('.filter-cat-btn');
+      var rows = document.querySelectorAll('.tx-row');
+      var groups = document.querySelectorAll('.tx-group');
+
+      function applyFilters() {
+        var query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+        rows.forEach(function (row) {
+          var rowType = row.getAttribute('data-type');
+          var rowCat = row.getAttribute('data-cat');
+          var rowSearch = row.getAttribute('data-search') || '';
+          var matchType = activeType === 'all' || rowType === activeType;
+          var matchCat = activeCat === 'all' || rowCat === activeCat;
+          var matchQuery = !query || rowSearch.indexOf(query) !== -1;
+          row.classList.toggle('hidden', !(matchType && matchCat && matchQuery));
+        });
+        groups.forEach(function (group) {
+          var visibleRows = group.querySelectorAll('.tx-row:not(.hidden)');
+          group.classList.toggle('hidden', visibleRows.length === 0);
+        });
+      }
+
+      typeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeType = btn.getAttribute('data-filter-type');
+          typeBtns.forEach(function (b) {
+            b.setAttribute('aria-pressed', String(b === btn));
+          });
+          applyFilters();
+        });
+      });
+
+      catBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeCat = btn.getAttribute('data-filter-cat');
+          applyFilters();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilters);
+      }
+    })();
+  </script>
+
+
+</body></html>

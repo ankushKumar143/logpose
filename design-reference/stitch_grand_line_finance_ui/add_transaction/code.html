@@ -1,0 +1,274 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log Entry — LogPose</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'milk-cream': '#F5F0DF',
+        'warm-ivory': '#FFF9ED',
+        'old-paper': '#E2D1A8',
+        'warm-brown': '#594A3A',
+        'warm-brown-muted': '#7A6A58',
+        'sage-green': '#A8BFA0',
+        'leaf-green': '#7FA383',
+        'forest-moss': '#6E9778',
+        'deep-woodland': '#455B49',
+        'sky-blue': '#B9DCE5',
+        'sunshine-yellow': '#F2CF78',
+        'soft-peach': '#DDA58D',
+        'terracotta': '#D77C66',
+        'terracotta-ink': '#8C3B2B',
+        'leaf-ink': '#375E3F',
+        'surface': '#F5F0DF',
+        'surface-container-low': '#EFE7D1',
+        'surface-container': '#FFF9ED',
+        'surface-container-high': '#E2D1A8',
+        'on-surface': '#594A3A',
+        'on-surface-variant': '#6F5F4E',
+        'primary': '#455B49',
+        'on-primary': '#FFF9ED',
+        'primary-container': '#DCE6D5',
+        'on-primary-container': '#2F4132',
+        'secondary': '#6E9778',
+        'on-secondary': '#282726',
+        'secondary-container': '#E3EDE0',
+        'on-secondary-container': '#375E3F',
+        'error': '#8C3B2B',
+        'on-error': '#FFF9ED',
+        'error-container': '#F7DFD8',
+        'on-error-container': '#6B291C',
+        'warning': '#8A6216',
+        'on-warning': '#FFF9ED',
+        'warning-container': '#FBF0CF',
+        'on-warning-container': '#594A3A',
+        'cat-food': '#DDA58D',
+        'cat-food-bg': '#F8EAE3',
+        'cat-shopping': '#E5A9B4',
+        'cat-shopping-bg': '#F9ECEF',
+        'cat-travel': '#B9DCE5',
+        'cat-travel-bg': '#E9F4F7',
+        'cat-bills': '#A8BFA0',
+        'cat-bills-bg': '#EAF1E7',
+        'cat-entertainment': '#C5B8DC',
+        'cat-entertainment-bg': '#F1EEF7',
+        'cat-others': '#F2CF78',
+        'cat-others-bg': '#FCF4DC',
+        'outline': '#CBB88D',
+        'outline-variant': '#E2D1A8',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Quicksand"', 'sans-serif'],
+        'headline': ['"Quicksand"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+        'mono': ['"DM Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '140ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Nunito:wght@400;500;600;700&amp;family=Quicksand:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col bg-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Task Flow Header -->
+    <header class="flex items-center justify-between px-page-margin pt-gutter-lg pb-gutter-md">
+      <a href="../home-dashboard/HomeDashboard.html" aria-label="Back to Home" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface-container text-primary border border-outline-variant shadow-sm transition-colors duration-state-change hover:bg-primary-container">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </a>
+      <h1 class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">Log Entry</h1>
+      <div class="w-12 h-12" aria-hidden="true"></div>
+    </header>
+
+    <!-- Main Form -->
+    <main class="flex-1 px-page-margin pb-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Expense / Income Segmented Toggle -->
+      <div class="grid grid-cols-2 gap-gutter-xs p-1 rounded-full bg-surface-container-low border border-outline-variant" role="tablist" aria-label="Transaction type">
+        <button id="tab-expense" type="button" role="tab" aria-selected="true" class="min-h-[44px] rounded-full bg-error text-on-error font-body text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Expense</span>
+        </button>
+        <button id="tab-income" type="button" role="tab" aria-selected="false" class="min-h-[44px] rounded-full bg-transparent text-on-surface-variant font-body text-label-lg transition-colors duration-state-change hover:text-on-surface">
+          <span data-design-text-token="label-lg">Income</span>
+        </button>
+      </div>
+
+      <!-- Large INR Amount Input -->
+      <section aria-label="Transaction amount" class="rounded-xl bg-surface-container border border-outline-variant p-gutter-xl flex flex-col items-center gap-gutter-xs shadow-sm">
+        <span class="font-body text-label-md text-on-surface-variant uppercase tracking-wider" data-design-text-token="label-md">Amount (INR)</span>
+        <div class="flex items-baseline justify-center gap-gutter-xs">
+          <span id="currency-prefix" class="font-mono text-mono-lg text-error" data-design-text-token="mono-lg">₹</span>
+          <input id="amount-input" type="number" inputmode="decimal" value="480" aria-label="Amount in Indian Rupees" class="w-40 bg-transparent border-0 text-center font-mono text-mono-lg text-on-surface tabular-nums focus:ring-0 focus:outline-none p-0">
+        </div>
+      </section>
+
+      <!-- Pastel Category Selection Grid -->
+      <section aria-label="Category selection" class="flex flex-col gap-gutter-sm">
+        <span class="font-body text-label-md text-on-surface-variant" data-design-text-token="label-md">Category</span>
+        <div class="grid grid-cols-4 gap-gutter-sm">
+          <button type="button" class="cat-btn flex flex-col items-center justify-center gap-1 min-h-[72px] p-gutter-sm rounded-lg bg-cat-food-bg text-on-surface border-2 border-primary">
+            <span class="material-symbols-outlined" aria-hidden="true">restaurant</span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Food</span>
+          </button>
+          <button type="button" class="cat-btn flex flex-col items-center justify-center gap-1 min-h-[72px] p-gutter-sm rounded-lg bg-cat-shopping-bg text-on-surface border border-cat-shopping">
+            <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Shopping</span>
+          </button>
+          <button type="button" class="cat-btn flex flex-col items-center justify-center gap-1 min-h-[72px] p-gutter-sm rounded-lg bg-cat-travel-bg text-on-surface border border-cat-travel">
+            <span class="material-symbols-outlined" aria-hidden="true">directions_car</span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Travel</span>
+          </button>
+          <button type="button" class="cat-btn flex flex-col items-center justify-center gap-1 min-h-[72px] p-gutter-sm rounded-lg bg-cat-entertainment-bg text-on-surface border border-cat-entertainment">
+            <span class="material-symbols-outlined" aria-hidden="true">movie</span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Fun</span>
+          </button>
+          <button type="button" class="cat-btn flex flex-col items-center justify-center gap-1 min-h-[72px] p-gutter-sm rounded-lg bg-cat-bills-bg text-on-surface border border-cat-bills">
+            <span class="material-symbols-outlined" aria-hidden="true">receipt_long</span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Bills</span>
+          </button>
+          <button type="button" class="cat-btn flex flex-col items-center justify-center gap-1 min-h-[72px] p-gutter-xs rounded-lg bg-surface-container text-on-surface border border-outline-variant">
+            <span class="material-symbols-outlined" aria-hidden="true">school</span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Study</span>
+          </button>
+          <button type="button" class="cat-btn flex flex-col items-center justify-center gap-1 min-h-[72px] p-gutter-sm rounded-lg bg-secondary-container text-on-secondary-container border border-sage-green">
+            <span class="material-symbols-outlined" aria-hidden="true">payments</span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Transfer</span>
+          </button>
+          <button type="button" class="cat-btn flex flex-col items-center justify-center gap-1 min-h-[72px] p-gutter-sm rounded-lg bg-cat-others-bg text-on-surface border border-cat-others">
+            <span class="material-symbols-outlined" aria-hidden="true">spa</span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Others</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Merchant / Person -->
+      <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+        <span class="font-body text-label-md text-on-surface-variant" data-design-text-token="label-md">Merchant or Person</span>
+        <input type="text" value="Zomato" placeholder="e.g., Zomato, Rahul Sharma" class="w-full min-h-[48px] px-gutter-lg py-gutter-md rounded-md bg-surface-container border border-outline-variant text-on-surface placeholder:text-on-surface-variant/60 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+      </label>
+
+      <!-- Date & Payment Method -->
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-md text-on-surface-variant" data-design-text-token="label-md">Date</span>
+          <input type="date" value="2026-11-24" class="w-full min-h-[48px] px-gutter-md py-gutter-md rounded-md bg-surface-container border border-outline-variant text-on-surface font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-md text-on-surface-variant" data-design-text-token="label-md">Payment Source</span>
+          <select class="w-full min-h-[48px] px-gutter-md py-gutter-md rounded-md bg-surface-container border border-outline-variant text-on-surface font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            <option>UPI · Paytm</option>
+            <option>HDFC Debit Card</option>
+            <option>ICICI Credit Card</option>
+            <option>Cash</option>
+          </select>
+        </label>
+      </div>
+
+      <!-- Optional Note -->
+      <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+        <span class="font-body text-label-md text-on-surface-variant" data-design-text-token="label-md">Logbook Note (Optional)</span>
+        <input type="text" placeholder="Note for the captain&#39;s log..." class="w-full min-h-[48px] px-gutter-lg py-gutter-md rounded-md bg-surface-container border border-outline-variant text-on-surface placeholder:text-on-surface-variant/60 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+      </label>
+
+      <!-- Primary Save Button -->
+      <a href="../logbook-transactions/LogbookTransactions.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="mt-auto inline-flex items-center justify-center w-full min-h-[52px] px-gutter-xl py-gutter-md rounded-full bg-primary text-on-primary font-body text-label-lg transition-opacity duration-state-change hover:opacity-90 active:scale-[0.98]">
+        <span data-design-text-token="label-lg">Save to Logbook</span>
+      </a>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var tabExpense = document.getElementById('tab-expense');
+      var tabIncome = document.getElementById('tab-income');
+      var prefix = document.getElementById('currency-prefix');
+
+      function setType(isIncome) {
+        tabExpense.setAttribute('aria-selected', String(!isIncome));
+        tabIncome.setAttribute('aria-selected', String(isIncome));
+        tabExpense.className = !isIncome
+          ? 'min-h-[44px] rounded-full bg-error text-on-error font-body text-label-lg transition-colors duration-state-change'
+          : 'min-h-[44px] rounded-full bg-transparent text-on-surface-variant font-body text-label-lg transition-colors duration-state-change hover:text-on-surface';
+        tabIncome.className = isIncome
+          ? 'min-h-[44px] rounded-full bg-primary text-on-primary font-body text-label-lg transition-colors duration-state-change'
+          : 'min-h-[44px] rounded-full bg-transparent text-on-surface-variant font-body text-label-lg transition-colors duration-state-change hover:text-on-surface';
+        prefix.className = isIncome
+          ? 'font-mono text-mono-lg text-leaf-ink'
+          : 'font-mono text-mono-lg text-error';
+      }
+
+      if (tabExpense && tabIncome) {
+        tabExpense.addEventListener('click', function () { setType(false); });
+        tabIncome.addEventListener('click', function () { setType(true); });
+        if (window.location.search.indexOf('type=income') !== -1) {
+          setType(true);
+        }
+      }
+    })();
+  </script>
+
+
+</body></html>

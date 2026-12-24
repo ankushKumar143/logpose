@@ -1,0 +1,385 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voyage Report — LogPose</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'milk-cream': '#F5F0DF',
+        'warm-ivory': '#FFF9ED',
+        'old-paper': '#E2D1A8',
+        'warm-brown': '#594A3A',
+        'warm-brown-muted': '#7A6A58',
+        'sage-green': '#A8BFA0',
+        'leaf-green': '#7FA383',
+        'forest-moss': '#6E9778',
+        'deep-woodland': '#455B49',
+        'sky-blue': '#B9DCE5',
+        'sunshine-yellow': '#F2CF78',
+        'soft-peach': '#DDA58D',
+        'terracotta': '#D77C66',
+        'terracotta-ink': '#8C3B2B',
+        'leaf-ink': '#375E3F',
+        'surface': '#F5F0DF',
+        'surface-container-low': '#EFE7D1',
+        'surface-container': '#FFF9ED',
+        'surface-container-high': '#E2D1A8',
+        'on-surface': '#594A3A',
+        'on-surface-variant': '#6F5F4E',
+        'primary': '#455B49',
+        'on-primary': '#FFF9ED',
+        'primary-container': '#DCE6D5',
+        'on-primary-container': '#2F4132',
+        'secondary': '#6E9778',
+        'on-secondary': '#282726',
+        'secondary-container': '#E3EDE0',
+        'on-secondary-container': '#375E3F',
+        'error': '#8C3B2B',
+        'on-error': '#FFF9ED',
+        'error-container': '#F7DFD8',
+        'on-error-container': '#6B291C',
+        'warning': '#8A6216',
+        'on-warning': '#FFF9ED',
+        'warning-container': '#FBF0CF',
+        'on-warning-container': '#594A3A',
+        'cat-food': '#DDA58D',
+        'cat-food-bg': '#F8EAE3',
+        'cat-shopping': '#E5A9B4',
+        'cat-shopping-bg': '#F9ECEF',
+        'cat-travel': '#B9DCE5',
+        'cat-travel-bg': '#E9F4F7',
+        'cat-bills': '#A8BFA0',
+        'cat-bills-bg': '#EAF1E7',
+        'cat-entertainment': '#C5B8DC',
+        'cat-entertainment-bg': '#F1EEF7',
+        'cat-others': '#F2CF78',
+        'cat-others-bg': '#FCF4DC',
+        'outline': '#CBB88D',
+        'outline-variant': '#E2D1A8',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Quicksand"', 'sans-serif'],
+        'headline': ['"Quicksand"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+        'mono': ['"DM Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '140ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Nunito:wght@400;500;600;700&amp;family=Quicksand:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col bg-surface relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header with Subtle Cloud & Rolling Hill Motif -->
+    <header class="relative overflow-hidden flex items-center justify-between px-page-margin pt-gutter-lg pb-gutter-md">
+      <svg class="absolute right-12 top-1 w-32 h-14 text-sky-blue/60 pointer-events-none" viewBox="0 0 128 56" fill="none" aria-hidden="true">
+        <path d="M18 38a10 10 0 0 1 10-10c2-6 8-10 15-10 8 0 14 5 15 12a8 8 0 0 1 7 8H18z" fill="currentColor"></path>
+        <path d="M76 44a7 7 0 0 1 7-7c1.5-4 5.5-7 10.5-7 5.5 0 9.5 3.5 10.5 8a6 6 0 0 1 5 6H76z" fill="currentColor"></path>
+      </svg>
+      <div class="relative z-10">
+        <h1 class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">Voyage Report</h1>
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Sea route financial analytics</p>
+      </div>
+      <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="relative z-10 inline-flex items-center gap-gutter-xs min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-surface-container text-on-surface border border-outline-variant font-body text-label-md shadow-sm">
+        <span class="material-symbols-outlined text-primary text-sm" aria-hidden="true">calendar_month</span>
+        <span data-design-text-token="label-md">Nov 2026</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Summary Metrics -->
+      <section aria-label="Monthly summary metrics" class="grid grid-cols-2 gap-gutter-sm">
+        <div class="rounded-xl bg-secondary-container border border-sage-green p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-sm text-on-secondary-container" data-design-text-token="label-sm">Monthly Income</span>
+          <span class="font-mono text-title-lg text-leaf-ink tabular-nums" data-design-text-token="title-lg">₹18,500</span>
+          <span class="font-body text-body-sm text-leaf-ink" data-design-text-token="body-sm">+4.2% vs Oct</span>
+        </div>
+
+        <div class="rounded-xl bg-error-container border border-soft-peach p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-sm text-on-error-container" data-design-text-token="label-sm">Monthly Expenses</span>
+          <span class="font-mono text-title-lg text-error tabular-nums" data-design-text-token="title-lg">₹12,450</span>
+          <span class="font-body text-body-sm text-leaf-ink" data-design-text-token="body-sm">-4.2% vs Oct</span>
+        </div>
+
+        <div class="rounded-xl bg-cat-others-bg border border-sunshine-yellow p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Net Savings</span>
+          <span class="font-mono text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">₹6,050</span>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Treasure saved</span>
+        </div>
+
+        <div class="rounded-xl bg-cat-travel-bg border border-sky-blue p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Savings Rate</span>
+          <span class="font-mono text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">32.7%</span>
+          <span class="font-body text-body-sm text-leaf-ink" data-design-text-token="body-sm">Above 25% goal</span>
+        </div>
+      </section>
+
+      <!-- Income vs Expense Pastel Bar Chart -->
+      <section aria-label="Income versus expenses chart" class="rounded-xl bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Income vs Expenses</h2>
+          <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Last 6 months</span>
+        </div>
+
+        <div class="grid grid-cols-6 gap-gutter-xs items-end h-32 pt-gutter-sm">
+          <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+            <div class="flex items-end gap-0.5 h-24">
+              <div class="w-2.5 rounded-t-md bg-leaf-green" style="height: 76%;"></div>
+              <div class="w-2.5 rounded-t-md bg-terracotta" style="height: 58%;"></div>
+            </div>
+            <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Jun</span>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+            <div class="flex items-end gap-0.5 h-24">
+              <div class="w-2.5 rounded-t-md bg-leaf-green" style="height: 82%;"></div>
+              <div class="w-2.5 rounded-t-md bg-terracotta" style="height: 64%;"></div>
+            </div>
+            <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Jul</span>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+            <div class="flex items-end gap-0.5 h-24">
+              <div class="w-2.5 rounded-t-md bg-leaf-green" style="height: 74%;"></div>
+              <div class="w-2.5 rounded-t-md bg-terracotta" style="height: 70%;"></div>
+            </div>
+            <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Aug</span>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+            <div class="flex items-end gap-0.5 h-24">
+              <div class="w-2.5 rounded-t-md bg-leaf-green" style="height: 88%;"></div>
+              <div class="w-2.5 rounded-t-md bg-terracotta" style="height: 55%;"></div>
+            </div>
+            <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sep</span>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+            <div class="flex items-end gap-0.5 h-24">
+              <div class="w-2.5 rounded-t-md bg-leaf-green" style="height: 80%;"></div>
+              <div class="w-2.5 rounded-t-md bg-terracotta" style="height: 62%;"></div>
+            </div>
+            <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Oct</span>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+            <div class="flex items-end gap-0.5 h-24">
+              <div class="w-2.5 rounded-t-md bg-leaf-green" style="height: 92%;"></div>
+              <div class="w-2.5 rounded-t-md bg-terracotta" style="height: 59%;"></div>
+            </div>
+            <span class="font-body text-label-sm text-primary" data-design-text-token="label-sm">Nov</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Monthly Spending Trend -->
+      <section aria-label="Monthly spending trend" class="rounded-xl bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Spending Trend</h2>
+          <span class="font-mono text-mono-sm text-leaf-ink tabular-nums" data-design-text-token="mono-sm">-4.2% MoM</span>
+        </div>
+        <svg viewBox="0 0 320 96" class="w-full h-24 overflow-visible" aria-hidden="true">
+          <defs>
+            <linearGradient id="sageArea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#A8BFA0" stop-opacity="0.45"></stop>
+              <stop offset="100%" stop-color="#A8BFA0" stop-opacity="0"></stop>
+            </linearGradient>
+          </defs>
+          <line x1="0" y1="24" x2="320" y2="24" stroke="#E2D1A8" stroke-dasharray="3 3"></line>
+          <line x1="0" y1="56" x2="320" y2="56" stroke="#E2D1A8" stroke-dasharray="3 3"></line>
+          <path d="M8,68 C52,58 76,34 116,42 C156,50 184,22 224,36 C264,50 288,44 312,52 L312,92 L8,92 Z" fill="url(#sageArea)"></path>
+          <path d="M8,68 C52,58 76,34 116,42 C156,50 184,22 224,36 C264,50 288,44 312,52" fill="none" stroke="#6E9778" stroke-width="3" stroke-linecap="round"></path>
+          <circle cx="116" cy="42" r="4" fill="#DDA58D" stroke="#594A3A" stroke-width="1.5"></circle>
+          <circle cx="224" cy="36" r="4" fill="#B9DCE5" stroke="#594A3A" stroke-width="1.5"></circle>
+          <circle cx="312" cy="52" r="4.5" fill="#F2CF78" stroke="#594A3A" stroke-width="1.5"></circle>
+        </svg>
+        <div class="flex items-center justify-between text-on-surface-variant">
+          <span class="font-body text-label-sm" data-design-text-token="label-sm">Nov 1</span>
+          <span class="font-body text-label-sm" data-design-text-token="label-sm">Nov 10</span>
+          <span class="font-body text-label-sm" data-design-text-token="label-sm">Nov 20</span>
+          <span class="font-body text-label-sm text-primary" data-design-text-token="label-sm">Nov 24</span>
+        </div>
+      </section>
+
+      <!-- Pastel Category Breakdown -->
+      <section aria-label="Category breakdown" class="rounded-xl bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-on-surface truncate" data-design-text-token="headline-md">Category Breakdown</h2>
+          <span class="px-gutter-sm py-0.5 rounded-full bg-cat-shopping-bg text-on-surface border border-cat-shopping font-body text-label-sm whitespace-nowrap shrink-0" data-design-text-token="label-sm">Top: Shopping</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-lg">
+          <div class="relative w-28 h-28 shrink-0 flex items-center justify-center">
+            <svg viewBox="0 0 100 100" class="w-full h-full -rotate-90" aria-hidden="true">
+              <circle cx="50" cy="50" r="38" fill="none" stroke="#EFE7D1" stroke-width="12"></circle>
+              <circle cx="50" cy="50" r="38" fill="none" stroke="#D77C66" stroke-width="12" stroke-dasharray="80 239" stroke-dashoffset="0"></circle>
+              <circle cx="50" cy="50" r="38" fill="none" stroke="#DDA58D" stroke-width="12" stroke-dasharray="60 239" stroke-dashoffset="-80"></circle>
+              <circle cx="50" cy="50" r="38" fill="none" stroke="#A8BFA0" stroke-width="12" stroke-dasharray="45 239" stroke-dashoffset="-140"></circle>
+              <circle cx="50" cy="50" r="38" fill="none" stroke="#B9DCE5" stroke-width="12" stroke-dasharray="54 239" stroke-dashoffset="-185"></circle>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">₹12.4k</span>
+              <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Total</span>
+            </div>
+          </div>
+
+          <ul class="flex-1 flex flex-col gap-gutter-xs">
+            <li class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-terracotta"></span> Shopping
+              </span>
+              <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">34%</span>
+            </li>
+            <li class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-soft-peach"></span> Food
+              </span>
+              <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">25%</span>
+            </li>
+            <li class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-sage-green"></span> Bills
+              </span>
+              <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">18%</span>
+            </li>
+            <li class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-sky-blue"></span> Travel &amp; Fun
+              </span>
+              <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">23%</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Financial Insights -->
+      <section aria-label="Financial insights" class="rounded-xl bg-surface-container-low border border-outline p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-8 h-8 rounded-full bg-cat-others-bg border border-sunshine-yellow text-on-surface inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">wb_sunny</span>
+          </span>
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Navigator&#39;s Notes</h2>
+        </div>
+        <ul class="flex flex-col gap-gutter-xs">
+          <li class="font-body text-body-sm text-on-surface flex items-start gap-gutter-xs" data-design-text-token="body-sm">
+            <span>•</span><span>Food spending is 12% higher than last month.</span>
+          </li>
+          <li class="font-body text-body-sm text-on-surface flex items-start gap-gutter-xs" data-design-text-token="body-sm">
+            <span>•</span><span>You saved 32.7% of your income this month.</span>
+          </li>
+          <li class="font-body text-body-sm text-on-surface flex items-start gap-gutter-xs" data-design-text-token="body-sm">
+            <span>•</span><span>Shopping was your largest category (₹4,200).</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- Shared 5-Item Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-surface-container border-t border-outline-variant px-gutter-sm py-gutter-sm z-30">
+      <ul class="grid grid-cols-5 items-center">
+        <li>
+          <a href="../home-dashboard/HomeDashboard.html" class="flex flex-col items-center justify-center gap-1 py-1 text-on-surface-variant hover:text-primary">
+            <span class="inline-flex items-center justify-center px-3 py-1 rounded-full">
+              <span class="material-symbols-outlined text-xl" aria-hidden="true">home</span>
+            </span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="../logbook-transactions/LogbookTransactions.html" class="flex flex-col items-center justify-center gap-1 py-1 text-on-surface-variant hover:text-primary">
+            <span class="inline-flex items-center justify-center px-3 py-1 rounded-full">
+              <span class="material-symbols-outlined text-xl" aria-hidden="true">menu_book</span>
+            </span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Logbook</span>
+          </a>
+        </li>
+        <li>
+          <a href="../voyage-report/VoyageReport.html" aria-current="page" class="flex flex-col items-center justify-center gap-1 py-1 text-primary">
+            <span class="inline-flex items-center justify-center px-3 py-1 rounded-full bg-primary-container">
+              <span class="material-symbols-outlined text-xl" aria-hidden="true">insights</span>
+            </span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Voyage</span>
+          </a>
+        </li>
+        <li>
+          <a href="../treasure-limits/TreasureLimits.html" class="flex flex-col items-center justify-center gap-1 py-1 text-on-surface-variant hover:text-primary">
+            <span class="inline-flex items-center justify-center px-3 py-1 rounded-full">
+              <span class="material-symbols-outlined text-xl" aria-hidden="true">psychiatry</span>
+            </span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Limits</span>
+          </a>
+        </li>
+        <li>
+          <a href="../captains-cabin/CaptainsCabin.html" class="flex flex-col items-center justify-center gap-1 py-1 text-on-surface-variant hover:text-primary">
+            <span class="inline-flex items-center justify-center px-3 py-1 rounded-full">
+              <span class="material-symbols-outlined text-xl" aria-hidden="true">person</span>
+            </span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Cabin</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,354 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Captain&#39;s Cabin — LogPose</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'milk-cream': '#F5F0DF',
+        'warm-ivory': '#FFF9ED',
+        'old-paper': '#E2D1A8',
+        'warm-brown': '#594A3A',
+        'warm-brown-muted': '#7A6A58',
+        'sage-green': '#A8BFA0',
+        'leaf-green': '#7FA383',
+        'forest-moss': '#6E9778',
+        'deep-woodland': '#455B49',
+        'sky-blue': '#B9DCE5',
+        'sunshine-yellow': '#F2CF78',
+        'soft-peach': '#DDA58D',
+        'terracotta': '#D77C66',
+        'terracotta-ink': '#8C3B2B',
+        'leaf-ink': '#375E3F',
+        'surface': '#F5F0DF',
+        'surface-container-low': '#EFE7D1',
+        'surface-container': '#FFF9ED',
+        'surface-container-high': '#E2D1A8',
+        'on-surface': '#594A3A',
+        'on-surface-variant': '#6F5F4E',
+        'primary': '#455B49',
+        'on-primary': '#FFF9ED',
+        'primary-container': '#DCE6D5',
+        'on-primary-container': '#2F4132',
+        'secondary': '#6E9778',
+        'on-secondary': '#282726',
+        'secondary-container': '#E3EDE0',
+        'on-secondary-container': '#375E3F',
+        'error': '#8C3B2B',
+        'on-error': '#FFF9ED',
+        'error-container': '#F7DFD8',
+        'on-error-container': '#6B291C',
+        'warning': '#8A6216',
+        'on-warning': '#FFF9ED',
+        'warning-container': '#FBF0CF',
+        'on-warning-container': '#594A3A',
+        'cat-food': '#DDA58D',
+        'cat-food-bg': '#F8EAE3',
+        'cat-shopping': '#E5A9B4',
+        'cat-shopping-bg': '#F9ECEF',
+        'cat-travel': '#B9DCE5',
+        'cat-travel-bg': '#E9F4F7',
+        'cat-bills': '#A8BFA0',
+        'cat-bills-bg': '#EAF1E7',
+        'cat-entertainment': '#C5B8DC',
+        'cat-entertainment-bg': '#F1EEF7',
+        'cat-others': '#F2CF78',
+        'cat-others-bg': '#FCF4DC',
+        'outline': '#CBB88D',
+        'outline-variant': '#E2D1A8',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Quicksand"', 'sans-serif'],
+        'headline': ['"Quicksand"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+        'mono': ['"DM Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '140ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Nunito:wght@400;500;600;700&amp;family=Quicksand:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col bg-surface relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md">
+      <h1 class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">Captain&#39;s Cabin</h1>
+      <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Crew profile &amp; ship settings</p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Cozy Profile Card -->
+      <section aria-label="Captain profile" class="rounded-xl bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+        <div class="flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDVznAUkQjDzBPXmVGUWbb-64l9boDbU3jZDFze40_SwSeWDk80DuA8OEbrULHzW6T1aOdjoJtlye1xmkOUX8wbx6ir9j3Fof32R_Req3cqCsCyrCBu2mUgEb0DSolPDRw8rMBvE1DaRneUUqfyaE4iBbfdKpOuWI8F5IK9aR2nnN9FcaCNEtIHYn1KuRnS2rgZVMaAn61wTmDHWyTZSYwp8HBtOgsEtqyHIFwZFIekvd9Xw4U" alt="Aarav Mehta avatar" class="w-16 h-16 rounded-full object-cover border-2 border-sage-green shrink-0">
+          <div class="flex flex-col">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Aarav Mehta</h2>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">aarav.mehta@paisatrack.in</p>
+            <span class="mt-1 inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-body text-label-sm w-fit" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-sm" aria-hidden="true">sailing</span> Grand Line Captain
+            </span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-gutter-md border-t border-outline-variant">
+          <div>
+            <p class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Monthly Savings Goal</p>
+            <p class="font-mono text-mono-md text-leaf-ink tabular-nums" data-design-text-token="mono-md">₹10,000 / month</p>
+          </div>
+          <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-body text-label-md hover:opacity-90" data-design-text-token="label-md">
+            Edit Goal
+          </button>
+        </div>
+      </section>
+
+      <!-- Auto-Tracking & Notifications -->
+      <section aria-label="Tracking and permissions" class="flex flex-col gap-gutter-sm">
+        <h2 class="font-body text-label-md text-on-surface-variant uppercase tracking-wider px-1" data-design-text-token="label-md">Auto-Tracking</h2>
+        <ul data-component-id="list-trailing-action-tracking" data-component-type="list" data-component-variant="with-trailing-action" class="divide-y divide-outline-variant rounded-xl bg-surface-container border border-outline-variant shadow-sm">
+          <li class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md min-h-[56px]">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-8 h-8 rounded-full bg-secondary-container text-leaf-ink inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">notifications_active</span>
+              </span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Paytm Notification Tracking</span>
+            </div>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-body text-label-sm shrink-0" data-design-text-token="label-sm">Active</span>
+          </li>
+          <li class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md min-h-[64px]">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-8 h-8 rounded-full bg-cat-bills-bg text-leaf-ink inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">sms</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Bank SMS Tracking</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Auto-log HDFC, SBI, ICICI &amp; UPI alerts</span>
+              </div>
+            </div>
+            <button id="bank-sms-toggle" type="button" role="switch" aria-checked="true" aria-label="Toggle Bank SMS Tracking" class="w-11 h-6 rounded-full bg-primary p-0.5 flex items-center justify-end shrink-0 transition-colors duration-state-change">
+              <span class="w-5 h-5 rounded-full bg-on-primary"></span>
+            </button>
+          </li>
+          <li class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md min-h-[56px]">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-8 h-8 rounded-full bg-cat-travel-bg text-on-surface inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">tune</span>
+              </span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Notification &amp; SMS Permissions</span>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Ledger & Data Management -->
+      <section aria-label="Logbook and data management" class="flex flex-col gap-gutter-sm">
+        <h2 class="font-body text-label-md text-on-surface-variant uppercase tracking-wider px-1" data-design-text-token="label-md">Logbook &amp; Data</h2>
+        <ul data-component-id="list-trailing-action-ledger" data-component-type="list" data-component-variant="with-trailing-action" class="divide-y divide-outline-variant rounded-xl bg-surface-container border border-outline-variant shadow-sm">
+          <li class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md min-h-[56px]">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-8 h-8 rounded-full bg-cat-food-bg text-on-surface inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">category</span>
+              </span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Categories Management</span>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">chevron_right</span>
+          </li>
+          <li class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md min-h-[56px]">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-8 h-8 rounded-full bg-cat-bills-bg text-on-surface inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">download</span>
+              </span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Data Export (CSV / JSON)</span>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">chevron_right</span>
+          </li>
+          <li class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md min-h-[56px]">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-8 h-8 rounded-full bg-cat-entertainment-bg text-on-surface inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">cloud_sync</span>
+              </span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Backup &amp; Restore</span>
+            </div>
+            <span class="font-body text-body-sm text-leaf-ink" data-design-text-token="body-sm">Synced today</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Security & Preferences -->
+      <section aria-label="Security and preferences" class="flex flex-col gap-gutter-sm">
+        <h2 class="font-body text-label-md text-on-surface-variant uppercase tracking-wider px-1" data-design-text-token="label-md">Security &amp; Theme</h2>
+        <ul data-component-id="list-trailing-action-security" data-component-type="list" data-component-variant="with-trailing-action" class="divide-y divide-outline-variant rounded-xl bg-surface-container border border-outline-variant shadow-sm">
+          <li class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md min-h-[56px]">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-8 h-8 rounded-full bg-cat-others-bg text-on-surface inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">fingerprint</span>
+              </span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">App Lock (Biometric)</span>
+            </div>
+            <button id="app-lock-toggle" type="button" role="switch" aria-checked="true" aria-label="Toggle App Lock" class="w-11 h-6 rounded-full bg-primary p-0.5 flex items-center justify-end transition-colors duration-state-change">
+              <span class="w-5 h-5 rounded-full bg-on-primary"></span>
+            </button>
+          </li>
+          <li class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md min-h-[56px]">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-8 h-8 rounded-full bg-cat-travel-bg text-on-surface inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">palette</span>
+              </span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Theme</span>
+            </div>
+            <span class="font-body text-body-sm text-primary" data-design-text-token="body-sm">Nature Journal</span>
+          </li>
+          <li class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md min-h-[56px]">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-8 h-8 rounded-full bg-cat-shopping-bg text-on-surface inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">shield</span>
+              </span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Privacy Controls</span>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">chevron_right</span>
+          </li>
+          <li class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md min-h-[56px]">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-8 h-8 rounded-full bg-surface-container-low text-on-surface-variant inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">info</span>
+              </span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">About LogPose</span>
+            </div>
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">v3.0.0</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- Shared 5-Item Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-surface-container border-t border-outline-variant px-gutter-sm py-gutter-sm z-30">
+      <ul class="grid grid-cols-5 items-center">
+        <li>
+          <a href="../home-dashboard/HomeDashboard.html" class="flex flex-col items-center justify-center gap-1 py-1 text-on-surface-variant hover:text-primary">
+            <span class="inline-flex items-center justify-center px-3 py-1 rounded-full">
+              <span class="material-symbols-outlined text-xl" aria-hidden="true">home</span>
+            </span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="../logbook-transactions/LogbookTransactions.html" class="flex flex-col items-center justify-center gap-1 py-1 text-on-surface-variant hover:text-primary">
+            <span class="inline-flex items-center justify-center px-3 py-1 rounded-full">
+              <span class="material-symbols-outlined text-xl" aria-hidden="true">menu_book</span>
+            </span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Logbook</span>
+          </a>
+        </li>
+        <li>
+          <a href="../voyage-report/VoyageReport.html" class="flex flex-col items-center justify-center gap-1 py-1 text-on-surface-variant hover:text-primary">
+            <span class="inline-flex items-center justify-center px-3 py-1 rounded-full">
+              <span class="material-symbols-outlined text-xl" aria-hidden="true">insights</span>
+            </span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Voyage</span>
+          </a>
+        </li>
+        <li>
+          <a href="../treasure-limits/TreasureLimits.html" class="flex flex-col items-center justify-center gap-1 py-1 text-on-surface-variant hover:text-primary">
+            <span class="inline-flex items-center justify-center px-3 py-1 rounded-full">
+              <span class="material-symbols-outlined text-xl" aria-hidden="true">psychiatry</span>
+            </span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Limits</span>
+          </a>
+        </li>
+        <li>
+          <a href="../captains-cabin/CaptainsCabin.html" aria-current="page" class="flex flex-col items-center justify-center gap-1 py-1 text-primary">
+            <span class="inline-flex items-center justify-center px-3 py-1 rounded-full bg-primary-container">
+              <span class="material-symbols-outlined text-xl" aria-hidden="true">person</span>
+            </span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Cabin</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      ['app-lock-toggle', 'bank-sms-toggle'].forEach(function (id) {
+        var toggle = document.getElementById(id);
+        if (toggle) {
+          toggle.addEventListener('click', function () {
+            var checked = toggle.getAttribute('aria-checked') === 'true';
+            toggle.setAttribute('aria-checked', String(!checked));
+            toggle.classList.toggle('bg-primary', !checked);
+            toggle.classList.toggle('bg-surface-container-high', checked);
+            toggle.classList.toggle('justify-end', !checked);
+            toggle.classList.toggle('justify-start', checked);
+          });
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

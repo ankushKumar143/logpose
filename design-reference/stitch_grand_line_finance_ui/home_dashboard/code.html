@@ -1,0 +1,495 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LogPose — Your Financial Voyage</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'milk-cream': '#F5F0DF',
+        'warm-ivory': '#FFF9ED',
+        'old-paper': '#E2D1A8',
+        'warm-brown': '#594A3A',
+        'warm-brown-muted': '#7A6A58',
+        'sage-green': '#A8BFA0',
+        'leaf-green': '#7FA383',
+        'forest-moss': '#6E9778',
+        'deep-woodland': '#455B49',
+        'sky-blue': '#B9DCE5',
+        'sunshine-yellow': '#F2CF78',
+        'soft-peach': '#DDA58D',
+        'terracotta': '#D77C66',
+        'terracotta-ink': '#8C3B2B',
+        'leaf-ink': '#375E3F',
+        'surface': '#F5F0DF',
+        'surface-container-low': '#EFE7D1',
+        'surface-container': '#FFF9ED',
+        'surface-container-high': '#E2D1A8',
+        'on-surface': '#594A3A',
+        'on-surface-variant': '#6F5F4E',
+        'primary': '#455B49',
+        'on-primary': '#FFF9ED',
+        'primary-container': '#DCE6D5',
+        'on-primary-container': '#2F4132',
+        'secondary': '#6E9778',
+        'on-secondary': '#282726',
+        'secondary-container': '#E3EDE0',
+        'on-secondary-container': '#375E3F',
+        'error': '#8C3B2B',
+        'on-error': '#FFF9ED',
+        'error-container': '#F7DFD8',
+        'on-error-container': '#6B291C',
+        'warning': '#8A6216',
+        'on-warning': '#FFF9ED',
+        'warning-container': '#FBF0CF',
+        'on-warning-container': '#594A3A',
+        'cat-food': '#DDA58D',
+        'cat-food-bg': '#F8EAE3',
+        'cat-shopping': '#E5A9B4',
+        'cat-shopping-bg': '#F9ECEF',
+        'cat-travel': '#B9DCE5',
+        'cat-travel-bg': '#E9F4F7',
+        'cat-bills': '#A8BFA0',
+        'cat-bills-bg': '#EAF1E7',
+        'cat-entertainment': '#C5B8DC',
+        'cat-entertainment-bg': '#F1EEF7',
+        'cat-others': '#F2CF78',
+        'cat-others-bg': '#FCF4DC',
+        'outline': '#CBB88D',
+        'outline-variant': '#E2D1A8',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Quicksand"', 'sans-serif'],
+        'headline': ['"Quicksand"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+        'mono': ['"DM Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '140ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Nunito:wght@400;500;600;700&amp;family=Quicksand:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col bg-surface relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="flex items-center justify-between px-page-margin pt-gutter-lg pb-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../captains-cabin/CaptainsCabin.html" class="shrink-0 rounded-full p-0.5 bg-sage-green/40 border border-sage-green">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDVznAUkQjDzBPXmVGUWbb-64l9boDbU3jZDFze40_SwSeWDk80DuA8OEbrULHzW6T1aOdjoJtlye1xmkOUX8wbx6ir9j3Fof32R_Req3cqCsCyrCBu2mUgEb0DSolPDRw8rMBvE1DaRneUUqfyaE4iBbfdKpOuWI8F5IK9aR2nnN9FcaCNEtIHYn1KuRnS2rgZVMaAn61wTmDHWyTZSYwp8HBtOgsEtqyHIFwZFIekvd9Xw4U" alt="Captain avatar" class="w-11 h-11 rounded-full object-cover">
+        </a>
+        <div>
+          <h1 class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">LogPose</h1>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Your financial voyage</p>
+        </div>
+      </div>
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface-container text-primary border border-outline-variant shadow-sm transition-colors duration-state-change hover:bg-primary-container">
+        <span class="material-symbols-outlined">notifications</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Main Balance Card with Sunny Countryside Illustration -->
+      <section aria-label="Treasure Chest Balance" class="overflow-hidden rounded-xl bg-surface-container border border-outline-variant shadow-sm">
+        <div class="relative h-28 w-full overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAGA92r-YLEcVZp7OJwBBxcMDzDJD60tvJApKhbSz3jWxamlcuZ4lP8JLEKsJiY4l5Xu6XjDpTzbS2gr37M-EzM6Ah4vHIx9pGEpeJdZc3wCwtGl5gNotJS5bj575bVjsQkYdtfE-CX5MiW7GrVKz_4nhrYhvft5R2hfLi1DH-w7GgUE49Gk9TxHnEvSxmoDEvd5ZwDxsAUL-1MInNhvspMsvUOU5rLvADTpPnOZgKy59pMxHsdRLySkYQqtr2HJg" alt="Sunny countryside meadow" class="w-full h-full object-cover">
+        </div>
+        <div class="p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="font-body text-label-md text-on-surface-variant" data-design-text-token="label-md">TREASURE CHEST</span>
+                <button id="toggle-balance-btn" type="button" aria-label="Toggle balance visibility" class="inline-flex items-center justify-center w-7 h-7 rounded-full text-on-surface-variant hover:text-primary">
+                  <span id="toggle-balance-icon" class="material-symbols-outlined text-base">visibility</span>
+                </button>
+              </div>
+              <p id="balance-amount" class="font-mono text-mono-lg text-on-surface tabular-nums mt-0.5" data-design-text-token="mono-lg">₹24,850.00</p>
+            </div>
+            <span class="px-gutter-sm py-1 rounded-full bg-cat-others-bg text-on-surface border border-sunshine-yellow font-body text-label-sm" data-design-text-token="label-sm">Nov 2026</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-md border-t border-outline-variant">
+            <div class="rounded-md bg-secondary-container p-gutter-sm flex items-center gap-gutter-sm">
+              <div class="w-8 h-8 rounded-full bg-sage-green/50 text-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">south_west</span>
+              </div>
+              <div>
+                <p class="font-body text-label-sm text-on-secondary-container" data-design-text-token="label-sm">Income</p>
+                <p class="font-mono text-mono-md text-leaf-ink tabular-nums" data-design-text-token="mono-md">₹18,500</p>
+              </div>
+            </div>
+            <div class="rounded-md bg-error-container p-gutter-sm flex items-center gap-gutter-sm">
+              <div class="w-8 h-8 rounded-full bg-terracotta/30 text-error flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">north_east</span>
+              </div>
+              <div>
+                <p class="font-body text-label-sm text-on-error-container" data-design-text-token="label-sm">Expense</p>
+                <p class="font-mono text-mono-md text-error tabular-nums" data-design-text-token="mono-md">₹12,450</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Subtle Grand Line Progress Visualization -->
+      <section aria-label="Grand Line savings progress" class="rounded-xl bg-secondary-container border border-sage-green p-gutter-lg flex items-center gap-gutter-md">
+        <!-- One Piece Log Pose compass -->
+        <svg class="w-14 h-14 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <!-- Top brass compass ring -->
+          <circle cx="32" cy="8" r="3.5" fill="none" stroke="#594A3A" stroke-width="2"></circle>
+          <!-- Brass dome collar -->
+          <path d="M27 11h10l1.5 4h-13L27 11z" fill="#F2CF78" stroke="#594A3A" stroke-width="1.6" stroke-linejoin="round"></path>
+          <!-- Crystal glass orb -->
+          <circle cx="32" cy="34" r="20" fill="#E8F5F8" stroke="#594A3A" stroke-width="1.8"></circle>
+          <!-- Inner brass ring -->
+          <circle cx="32" cy="34" r="16.5" fill="#FFF9ED" stroke="#F2CF78" stroke-width="2"></circle>
+          <!-- Glass dome reflection -->
+          <path d="M19.5 27a14 14 0 0 1 17-8.5" stroke="#B9DCE5" stroke-width="2.5" stroke-linecap="round"></path>
+          <!-- Subtle 4-point compass rose -->
+          <path d="M32 20v4M32 44v4M18 34h4M42 34h4" stroke="#594A3A" stroke-width="1.4" stroke-linecap="round"></path>
+          <!-- Floating Log Pose needle -->
+          <line x1="32" y1="21" x2="32" y2="47" stroke="#E2D1A8" stroke-width="1" stroke-dasharray="2 2"></line>
+          <polygon points="32,34 42,23 35,36" fill="#D77C66" stroke="#594A3A" stroke-width="1.3" stroke-linejoin="round"></polygon>
+          <polygon points="32,34 22,45 29,32" fill="#6E9778" stroke="#594A3A" stroke-width="1.3" stroke-linejoin="round"></polygon>
+          <circle cx="32" cy="34" r="3" fill="#F2CF78" stroke="#594A3A" stroke-width="1.4"></circle>
+          <!-- Brass pedestal base -->
+          <path d="M21 53h22l2 4H19l2-4z" fill="#DDA58D" stroke="#594A3A" stroke-width="1.6" stroke-linejoin="round"></path>
+          <!-- Anime sparkle -->
+          <path d="M52 13l1.2 2.8 2.8 1.2-2.8 1.2L52 21l-1.2-2.8L48 17l2.8-1.2L52 13z" fill="#F2CF78" stroke="#594A3A" stroke-width="1" stroke-linejoin="round"></path>
+        </svg>
+        <div class="flex-1 flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-on-secondary-container" data-design-text-token="headline-md">Grand Line Progress</h2>
+            <span class="font-mono text-mono-sm text-leaf-ink tabular-nums" data-design-text-token="mono-sm">60.5%</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-surface-container overflow-hidden border border-sage-green/60">
+            <div class="h-full rounded-full bg-leaf-green" style="width: 60.5%;"></div>
+          </div>
+          <p class="font-body text-body-sm text-on-secondary-container text-balance" data-design-text-token="body-sm">₹6,050 saved of ₹10,000 goal · sailing steady</p>
+        </div>
+      </section>
+
+      <!-- Monthly Overview & Soft Pastel Bar Chart -->
+      <section aria-label="Monthly overview" class="rounded-xl bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Monthly Overview</h2>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Income, expenses &amp; savings</p>
+          </div>
+          <span class="px-gutter-sm py-1 rounded-full bg-cat-others-bg text-on-surface font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">+₹6,050 saved</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-sm text-center py-gutter-xs bg-surface-container-low rounded-lg border border-outline-variant">
+          <div class="p-gutter-xs">
+            <p class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Income</p>
+            <p class="font-mono text-mono-md text-leaf-ink tabular-nums" data-design-text-token="mono-md">₹18.5k</p>
+          </div>
+          <div class="p-gutter-xs border-x border-outline-variant">
+            <p class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Expenses</p>
+            <p class="font-mono text-mono-md text-error tabular-nums" data-design-text-token="mono-md">₹12.4k</p>
+          </div>
+          <div class="p-gutter-xs">
+            <p class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Savings</p>
+            <p class="font-mono text-mono-md text-on-warning-container tabular-nums" data-design-text-token="mono-md">₹6.0k</p>
+          </div>
+        </div>
+
+        <!-- Soft Pastel Bar Chart -->
+        <div class="grid grid-cols-4 gap-gutter-md items-end h-24 pt-gutter-xs px-gutter-sm">
+          <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+            <div class="flex items-end gap-1 h-16">
+              <div class="w-3 rounded-t-md bg-leaf-green" style="height: 70%;"></div>
+              <div class="w-3 rounded-t-md bg-terracotta" style="height: 45%;"></div>
+            </div>
+            <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">W1</span>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+            <div class="flex items-end gap-1 h-16">
+              <div class="w-3 rounded-t-md bg-leaf-green" style="height: 55%;"></div>
+              <div class="w-3 rounded-t-md bg-terracotta" style="height: 58%;"></div>
+            </div>
+            <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">W2</span>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+            <div class="flex items-end gap-1 h-16">
+              <div class="w-3 rounded-t-md bg-leaf-green" style="height: 90%;"></div>
+              <div class="w-3 rounded-t-md bg-terracotta" style="height: 50%;"></div>
+            </div>
+            <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">W3</span>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+            <div class="flex items-end gap-1 h-16">
+              <div class="w-3 rounded-t-md bg-leaf-green" style="height: 45%;"></div>
+              <div class="w-3 rounded-t-md bg-terracotta" style="height: 36%;"></div>
+            </div>
+            <span class="font-body text-label-sm text-primary" data-design-text-token="label-sm">W4</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pastel Spending Categories -->
+      <section aria-label="Spending categories" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Spending Categories</h2>
+          <a href="../treasure-limits/TreasureLimits.html" class="font-body text-label-md text-primary" data-design-text-token="label-md">Treasure Limits</a>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <!-- Food — Peach -->
+          <div class="rounded-lg bg-cat-food-bg border border-cat-food p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="w-8 h-8 rounded-full bg-cat-food text-on-surface inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">restaurant</span>
+              </span>
+              <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">₹3,120</span>
+            </div>
+            <span class="font-body text-title-sm text-on-surface" data-design-text-token="title-sm">Food</span>
+          </div>
+
+          <!-- Shopping — Dusty Pink -->
+          <div class="rounded-lg bg-cat-shopping-bg border border-cat-shopping p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="w-8 h-8 rounded-full bg-cat-shopping text-on-surface inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">shopping_bag</span>
+              </span>
+              <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">₹4,200</span>
+            </div>
+            <span class="font-body text-title-sm text-on-surface" data-design-text-token="title-sm">Shopping</span>
+          </div>
+
+          <!-- Travel — Sky Blue -->
+          <div class="rounded-lg bg-cat-travel-bg border border-cat-travel p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="w-8 h-8 rounded-full bg-cat-travel text-on-surface inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">directions_car</span>
+              </span>
+              <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">₹1,680</span>
+            </div>
+            <span class="font-body text-title-sm text-on-surface" data-design-text-token="title-sm">Travel</span>
+          </div>
+
+          <!-- Bills — Sage -->
+          <div class="rounded-lg bg-cat-bills-bg border border-cat-bills p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="w-8 h-8 rounded-full bg-cat-bills text-on-surface inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">receipt_long</span>
+              </span>
+              <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">₹1,540</span>
+            </div>
+            <span class="font-body text-title-sm text-on-surface" data-design-text-token="title-sm">Bills</span>
+          </div>
+
+          <!-- Entertainment — Lavender -->
+          <div class="rounded-lg bg-cat-entertainment-bg border border-cat-entertainment p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="w-8 h-8 rounded-full bg-cat-entertainment text-on-surface inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">movie</span>
+              </span>
+              <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">₹1,150</span>
+            </div>
+            <span class="font-body text-title-sm text-on-surface" data-design-text-token="title-sm">Entertainment</span>
+          </div>
+
+          <!-- Others — Soft Yellow -->
+          <div class="rounded-lg bg-cat-others-bg border border-cat-others p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="w-8 h-8 rounded-full bg-cat-others text-on-surface inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">spa</span>
+              </span>
+              <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">₹760</span>
+            </div>
+            <span class="font-body text-title-sm text-on-surface" data-design-text-token="title-sm">Others</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Transactions -->
+      <section aria-label="Recent transactions" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Recent Logbook</h2>
+          <a href="../logbook-transactions/LogbookTransactions.html" class="font-body text-label-md text-primary" data-design-text-token="label-md">Full Logbook</a>
+        </div>
+
+        <ul data-component-id="list-two-line" data-component-type="list" data-component-variant="two-line" class="divide-y divide-outline-variant rounded-xl bg-surface-container border border-outline-variant shadow-sm">
+          <li class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md min-h-[64px]">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-10 h-10 rounded-full bg-cat-food-bg text-on-surface border border-cat-food flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" aria-hidden="true">restaurant</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span class="font-body text-title-sm text-on-surface" data-design-text-token="title-sm">Zomato</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Food · 24 Nov</span>
+              </div>
+            </div>
+            <span class="font-mono text-mono-md text-error tabular-nums shrink-0" data-design-text-token="mono-md">-₹480</span>
+          </li>
+
+          <li class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md min-h-[64px]">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-10 h-10 rounded-full bg-cat-shopping-bg text-on-surface border border-cat-shopping flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span class="font-body text-title-sm text-on-surface" data-design-text-token="title-sm">Amazon</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Shopping · 23 Nov</span>
+              </div>
+            </div>
+            <span class="font-mono text-mono-md text-error tabular-nums shrink-0" data-design-text-token="mono-md">-₹2,340</span>
+          </li>
+
+          <li class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md min-h-[64px]">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-10 h-10 rounded-full bg-secondary-container text-leaf-ink border border-sage-green flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" aria-hidden="true">south_west</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span class="font-body text-title-sm text-on-surface" data-design-text-token="title-sm">Rahul Sharma</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Received · 23 Nov</span>
+              </div>
+            </div>
+            <span class="font-mono text-mono-md text-leaf-ink tabular-nums shrink-0" data-design-text-token="mono-md">+₹3,500</span>
+          </li>
+
+          <li class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md min-h-[64px]">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-10 h-10 rounded-full bg-cat-travel-bg text-on-surface border border-cat-travel flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" aria-hidden="true">directions_car</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span class="font-body text-title-sm text-on-surface" data-design-text-token="title-sm">Uber</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Travel · 22 Nov</span>
+              </div>
+            </div>
+            <span class="font-mono text-mono-md text-error tabular-nums shrink-0" data-design-text-token="mono-md">-₹320</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- Shared 5-Item Bottom Navigation: Home, Journal, Insights, Budgets, Profile -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-surface-container border-t border-outline-variant px-gutter-sm py-gutter-sm z-30">
+      <ul class="grid grid-cols-5 items-center">
+        <li>
+          <a href="../home-dashboard/HomeDashboard.html" aria-current="page" class="flex flex-col items-center justify-center gap-1 py-1 text-primary">
+            <span class="inline-flex items-center justify-center px-3 py-1 rounded-full bg-primary-container">
+              <span class="material-symbols-outlined text-xl" aria-hidden="true">home</span>
+            </span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="../logbook-transactions/LogbookTransactions.html" class="flex flex-col items-center justify-center gap-1 py-1 text-on-surface-variant hover:text-primary">
+            <span class="inline-flex items-center justify-center px-3 py-1 rounded-full">
+              <span class="material-symbols-outlined text-xl" aria-hidden="true">menu_book</span>
+            </span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Logbook</span>
+          </a>
+        </li>
+        <li>
+          <a href="../voyage-report/VoyageReport.html" class="flex flex-col items-center justify-center gap-1 py-1 text-on-surface-variant hover:text-primary">
+            <span class="inline-flex items-center justify-center px-3 py-1 rounded-full">
+              <span class="material-symbols-outlined text-xl" aria-hidden="true">insights</span>
+            </span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Voyage</span>
+          </a>
+        </li>
+        <li>
+          <a href="../treasure-limits/TreasureLimits.html" class="flex flex-col items-center justify-center gap-1 py-1 text-on-surface-variant hover:text-primary">
+            <span class="inline-flex items-center justify-center px-3 py-1 rounded-full">
+              <span class="material-symbols-outlined text-xl" aria-hidden="true">psychiatry</span>
+            </span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Limits</span>
+          </a>
+        </li>
+        <li>
+          <a href="../captains-cabin/CaptainsCabin.html" class="flex flex-col items-center justify-center gap-1 py-1 text-on-surface-variant hover:text-primary">
+            <span class="inline-flex items-center justify-center px-3 py-1 rounded-full">
+              <span class="material-symbols-outlined text-xl" aria-hidden="true">person</span>
+            </span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Cabin</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('toggle-balance-btn');
+      var icon = document.getElementById('toggle-balance-icon');
+      var amount = document.getElementById('balance-amount');
+      var hidden = false;
+      if (btn && icon && amount) {
+        btn.addEventListener('click', function () {
+          hidden = !hidden;
+          amount.textContent = hidden ? '₹ ••••••' : '₹24,850.00';
+          icon.textContent = hidden ? 'visibility_off' : 'visibility';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
